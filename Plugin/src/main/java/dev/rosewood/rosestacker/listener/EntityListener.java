@@ -33,6 +33,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Statistic;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.Armadillo;
 import org.bukkit.entity.Chicken;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Enderman;
@@ -43,10 +44,12 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.MushroomCow;
 import org.bukkit.entity.MushroomCow.Variant;
+import org.bukkit.entity.Panda;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.Sheep;
 import org.bukkit.entity.Sniffer;
+import org.bukkit.entity.Turtle;
 import org.bukkit.entity.Wither;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -584,6 +587,120 @@ public class EntityListener implements Listener {
         event.getItemDrop().remove();
 
         int maxAmount = snifferStackSettings.getSettingValue(EntityStackSettings.SNIFFER_MAX_DIG_DROPS_STACK_SIZE).getInt();
+        if (maxAmount == 0) // Allow disabling eggs for stacks
+            return;
+
+        int amount = stackedEntity.getStackSize();
+        if (maxAmount > 0)
+            amount = Math.min(amount, maxAmount);
+
+        List<ItemStack> items = GuiUtil.getMaterialAmountAsItemStacks(dropMaterial, amount);
+        this.stackManager.preStackItems(items, event.getEntity().getLocation());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onArmadilloScute(EntityDropItemEvent event) {
+        if (event.getEntityType() != EntityType.ARMADILLO)
+            return;
+
+        if (this.stackManager.isAreaDisabled(event.getEntity().getLocation()))
+            return;
+
+        if (!this.stackManager.isEntityStackingEnabled())
+            return;
+
+        Material dropMaterial = event.getItemDrop().getItemStack().getType();
+        if(dropMaterial != Material.ARMADILLO_SCUTE)
+            return;
+
+        Armadillo armadillo = (Armadillo) event.getEntity();
+        StackedEntity stackedEntity = this.stackManager.getStackedEntity(armadillo);
+        if (stackedEntity == null || stackedEntity.getStackSize() == 1)
+            return;
+
+        EntityStackSettings turtleStackSettings = stackedEntity.getStackSettings();
+        if (!turtleStackSettings.getSettingValue(EntityStackSettings.ARMADILLO_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE).getBoolean())
+            return;
+
+        event.getItemDrop().remove();
+
+        int maxAmount = turtleStackSettings.getSettingValue(EntityStackSettings.ARMADILLO_MAX_SCUTE_STACK_SIZE).getInt();
+        if (maxAmount == 0) // Allow disabling eggs for stacks
+            return;
+
+        int amount = stackedEntity.getStackSize();
+        if (maxAmount > 0)
+            amount = Math.min(amount, maxAmount);
+
+        List<ItemStack> items = GuiUtil.getMaterialAmountAsItemStacks(dropMaterial, amount);
+        this.stackManager.preStackItems(items, event.getEntity().getLocation());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onTurtleScute(EntityDropItemEvent event) {
+        if (event.getEntityType() != EntityType.TURTLE)
+            return;
+
+        if (this.stackManager.isAreaDisabled(event.getEntity().getLocation()))
+            return;
+
+        if (!this.stackManager.isEntityStackingEnabled())
+            return;
+
+        Material dropMaterial = event.getItemDrop().getItemStack().getType();
+        if(dropMaterial != Material.TURTLE_SCUTE)
+            return;
+
+        Turtle turtle = (Turtle) event.getEntity();
+        StackedEntity stackedEntity = this.stackManager.getStackedEntity(turtle);
+        if (stackedEntity == null || stackedEntity.getStackSize() == 1)
+            return;
+
+        EntityStackSettings turtleStackSettings = stackedEntity.getStackSettings();
+        if (!turtleStackSettings.getSettingValue(EntityStackSettings.TURTLE_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE).getBoolean())
+            return;
+
+        event.getItemDrop().remove();
+
+        int maxAmount = turtleStackSettings.getSettingValue(EntityStackSettings.TURTLE_MAX_SCUTE_STACK_SIZE).getInt();
+        if (maxAmount == 0) // Allow disabling eggs for stacks
+            return;
+
+        int amount = stackedEntity.getStackSize();
+        if (maxAmount > 0)
+            amount = Math.min(amount, maxAmount);
+
+        List<ItemStack> items = GuiUtil.getMaterialAmountAsItemStacks(dropMaterial, amount);
+        this.stackManager.preStackItems(items, event.getEntity().getLocation());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPandaSneeze(EntityDropItemEvent event) {
+        if (event.getEntityType() != EntityType.PANDA)
+            return;
+
+        if (this.stackManager.isAreaDisabled(event.getEntity().getLocation()))
+            return;
+
+        if (!this.stackManager.isEntityStackingEnabled())
+            return;
+
+        Material dropMaterial = event.getItemDrop().getItemStack().getType();
+        if(dropMaterial != Material.SLIME_BALL)
+            return;
+
+        Panda panda = (Panda) event.getEntity();
+        StackedEntity stackedEntity = this.stackManager.getStackedEntity(panda);
+        if (stackedEntity == null || stackedEntity.getStackSize() == 1)
+            return;
+
+        EntityStackSettings turtleStackSettings = stackedEntity.getStackSettings();
+        if (!turtleStackSettings.getSettingValue(EntityStackSettings.PANDA_MULTIPLY_SLIMEBALL_DROPS_BY_STACK_SIZE).getBoolean())
+            return;
+
+        event.getItemDrop().remove();
+
+        int maxAmount = turtleStackSettings.getSettingValue(EntityStackSettings.PANDA_MAX_SLIMEBALL_STACK_SIZE).getInt();
         if (maxAmount == 0) // Allow disabling eggs for stacks
             return;
 

@@ -52,7 +52,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.MagmaCube;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Slime;
-import org.bukkit.entity.SulfurCube;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
@@ -717,8 +716,6 @@ public class StackedEntity extends Stack<EntityStackSettings> implements Compara
             // Make sure it doesn't split
             if (this.entity.getType() == EntityType.MAGMA_CUBE)
                 ((MagmaCube) this.entity).setSize(1);
-            if (this.entity.getType().name().equals("SULFUR_CUBE"))
-                ((SulfurCube) this.entity).setSize(1);
         } else if (SettingKey.ENTITY_DROP_ACCURATE_EXP.get()) {
             if (event == null) {
                 EntitySpawnUtil.spawn(this.entity.getLocation(), ExperienceOrb.class, x -> x.setExperience(experience));

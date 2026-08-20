@@ -44,6 +44,12 @@ import org.jetbrains.annotations.ApiStatus;
 public class EntityStackSettings extends StackSettings {
 
     // Entity-specific settings
+    public static final String ARMADILLO_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE = "multiply-scute-drops-by-stack-size";
+    public static final String ARMADILLO_MAX_SCUTE_STACK_SIZE = "max-scute-stack-size";
+    public static final String TURTLE_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE = "multiply-scute-drops-by-stack-size";
+    public static final String TURTLE_MAX_SCUTE_STACK_SIZE = "max-scute-stack-size";
+    public static final String PANDA_MULTIPLY_SLIMEBALL_DROPS_BY_STACK_SIZE = "multiply-slimeball-drops-by-stack-size";
+    public static final String PANDA_MAX_SLIMEBALL_STACK_SIZE = "max-slimeball-stack-size";
     public static final String CHICKEN_MULTIPLY_EGG_DROPS_BY_STACK_SIZE = "multiply-egg-drops-by-stack-size";
     public static final String CHICKEN_MAX_EGG_STACK_SIZE = "max-egg-stack-size";
     public static final String CREEPER_EXPLODE_KILL_ENTIRE_STACK = "explode-kill-entire-stack";
@@ -96,6 +102,18 @@ public class EntityStackSettings extends StackSettings {
         this.extraSettings = new HashMap<>();
 
         switch (this.entityType.getKey().getKey()) {
+            case "armadillo" -> {
+                this.putSetting(ARMADILLO_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE, true);
+                this.putSetting(ARMADILLO_MAX_SCUTE_STACK_SIZE, -1);
+            }
+            case "turtle" -> {
+                this.putSetting(TURTLE_MULTIPLY_SCUTE_DROPS_BY_STACK_SIZE, true);
+                this.putSetting(TURTLE_MAX_SCUTE_STACK_SIZE, -1);
+            }
+            case "panda" -> {
+                this.putSetting(PANDA_MULTIPLY_SLIMEBALL_DROPS_BY_STACK_SIZE, true);
+                this.putSetting(PANDA_MAX_SLIMEBALL_STACK_SIZE, -1);
+            }
             case "chicken" -> {
                 this.putSetting(CHICKEN_MULTIPLY_EGG_DROPS_BY_STACK_SIZE, true);
                 this.putSetting(CHICKEN_MAX_EGG_STACK_SIZE, -1);

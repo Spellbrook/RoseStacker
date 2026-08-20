@@ -65,7 +65,6 @@ import org.bukkit.entity.Slime;
 import org.bukkit.entity.Snowman;
 import org.bukkit.entity.Squid;
 import org.bukkit.entity.Strider;
-import org.bukkit.entity.SulfurCube;
 import org.bukkit.entity.Tameable;
 import org.bukkit.entity.TropicalFish;
 import org.bukkit.entity.Turtle;
@@ -217,11 +216,6 @@ public final class StackConditions {
         int minorVersionNumber = NMSUtil.getMinorVersionNumber();
         if (versionNumber > 26 || (versionNumber == 26 && minorVersionNumber >= 2)) {
             registerConfig(MagmaCube.class, "different-size", true, EntityStackComparisonResult.DIFFERENT_SIZES, (entity1, entity2) -> entity1.getSize() != entity2.getSize());
-            registerConfig(SulfurCube.class, "different-size", true, EntityStackComparisonResult.DIFFERENT_SIZES, (entity1, entity2) -> entity1.getSize() != entity2.getSize());
-            registerConfig(SulfurCube.class, "has-block", true, EntityStackComparisonResult.HAS_BLOCK, (entity1, entity2) -> !entity1.getEquipment().getItem(EquipmentSlot.BODY).isEmpty() || !entity2.getEquipment().getItem(EquipmentSlot.BODY).isEmpty());
-//            if (NMSUtil.isPaper()) { // TODO: Doesn't seem to be implemented yet
-//                registerConfig(SulfurCube.class, "different-archetype", true, EntityStackComparisonResult.DIFFERENT_ARCHETYPE, (entity1, entity2) -> entity1.getAr() != entity2.getSize());
-//            }
         }
 
         if (versionNumber > 21 || (versionNumber == 21 && minorVersionNumber >= 11)) {

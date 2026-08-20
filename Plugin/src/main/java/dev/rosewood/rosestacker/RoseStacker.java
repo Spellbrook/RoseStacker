@@ -6,8 +6,6 @@ import dev.rosewood.rosegarden.manager.Manager;
 import dev.rosewood.rosegarden.utils.NMSUtil;
 import dev.rosewood.rosestacker.config.SettingKey;
 import dev.rosewood.rosestacker.hook.RoseStackerPlaceholderExpansion;
-import dev.rosewood.rosestacker.hook.ShopGuiPlusHook;
-import dev.rosewood.rosestacker.hook.WildChestsStackerProvider;
 import dev.rosewood.rosestacker.hook.WorldGuardHook;
 import dev.rosewood.rosestacker.listener.BeeListener;
 import dev.rosewood.rosestacker.listener.BlockListener;
@@ -16,7 +14,6 @@ import dev.rosewood.rosestacker.listener.EntitiesLoadListener;
 import dev.rosewood.rosestacker.listener.EntityListener;
 import dev.rosewood.rosestacker.listener.InteractListener;
 import dev.rosewood.rosestacker.listener.ItemListener;
-import dev.rosewood.rosestacker.listener.SkyblockHookListener;
 import dev.rosewood.rosestacker.listener.StackToolListener;
 import dev.rosewood.rosestacker.listener.WorldListener;
 import dev.rosewood.rosestacker.listener.zap.LegacyZapListener;
@@ -29,7 +26,6 @@ import dev.rosewood.rosestacker.manager.StackManager;
 import dev.rosewood.rosestacker.manager.StackSettingManager;
 import dev.rosewood.rosestacker.nms.NMSAdapter;
 import dev.rosewood.rosestacker.utils.StackerUtils;
-import dev.rosewood.rosestacker.utils.ThreadUtils;
 import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
@@ -99,20 +95,6 @@ public class RoseStacker extends RosePlugin {
         // Try to hook with PlaceholderAPI
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI"))
             new RoseStackerPlaceholderExpansion(this).register();
-
-        // Try to hook with ShopGuiPlus and skyblock plugins
-        ThreadUtils.runSync(() -> {
-            if (Bukkit.getPluginManager().isPluginEnabled("ShopGUIPlus"))
-                ShopGuiPlusHook.setupSpawners(this);
-
-            SkyblockHookListener skyblockHookListener = new SkyblockHookListener();
-            if (skyblockHookListener.isEnabled())
-                pluginManager.registerEvents(skyblockHookListener, this);
-        });
-
-        // Try to hook with WildChests
-        if (Bukkit.getPluginManager().isPluginEnabled("WildChests"))
-            WildChestsStackerProvider.register();
     }
 
     @Override
